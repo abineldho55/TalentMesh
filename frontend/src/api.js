@@ -3,7 +3,8 @@
    All HTTP calls to Django REST backend via Vite proxy
 ───────────────────────────────────────────────────── */
 
-const BASE = '/api';
+const API_ROOT = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+const BASE = API_ROOT ? `${API_ROOT}/api` : '/api';
 
 // Token helpers
 export const getAccessToken  = () => localStorage.getItem('tm_access');

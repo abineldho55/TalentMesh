@@ -1,0 +1,34 @@
+databases:
+  - name: talentmesh-db
+    plan: free
+    databaseName: talentmesh
+    user: talentmesh
+
+services:
+  - type: web
+    name: talentmesh
+    runtime: python
+    plan: free
+    buildCommand: "bash build.sh"
+    startCommand: "gunicorn talentmesh_backend.wsgi:application --chdir backend --bind 0.0.0.0:$PORT"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: NODE_VERSION
+        value: 20.18.0
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: USE_MYSQL
+        value: "False"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: talentmesh-db
+          property: connectionString
+      - key: COORDINATOR_INVITE_CODE
+        value: COORD-2026
+      - key: CORS_ALLOW_ALL_ORIGINS
+        value: "False"
+      - key: GEMINI_API_KEY
+        sync: false

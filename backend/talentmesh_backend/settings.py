@@ -5,11 +5,20 @@ Backend: Django REST + MySQL + JWT
 """
 from pathlib import Path
 from datetime import timedelta
+import importlib.util
 import os
 from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
+try:
+    import pymysql
+    pymysql.install_as_MySQLdb()
+except ImportError:
+    pass
+
 BASE_DIR = Path(__file__).resolve().parent.parent
+FRONTEND_DIST_DIR = BASE_DIR.parent / 'frontend' / 'dist'
+HAS_WHITENOISE = importlib.util.find_spec('whitenoise') is not None
 env_file = BASE_DIR / '.env.local'
 if env_file.is_file():
     load_dotenv(env_file)
@@ -28,6 +37,9 @@ ALLOWED_HOSTS = [
     for host in os.environ.get('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1,[::1]').split(',')
     if host.strip()
 ]
+RENDER_EXTERNAL_HOSTNAME = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
+if RENDER_EXTERNAL_HOSTNAME and RENDER_EXTERNAL_HOSTNAME not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -46,6 +58,10 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
+    *(
+        ['whitenoise.middleware.WhiteNoiseMiddleware']
+        if HAS_WHITENOISE else []
+    ),
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -74,11 +90,21 @@ TEMPLATES = [
 WSGI_APPLICATION = 'talentmesh_backend.wsgi.application'
 
 # ─────────────────────────────────────
-# DATABASE — MySQL (default: talentmesh on localhost:3306)
+# DATABASE — Cloud DATABASE_URL (PostgreSQL), MySQL, or SQLite fallback
 # ─────────────────────────────────────
+DATABASE_URL = os.environ.get('DATABASE_URL', '').strip()
 USE_MYSQL = os.environ.get('USE_MYSQL', 'True').lower() in ('true', '1')
 
-if USE_MYSQL:
+if DATABASE_URL:
+    import dj_database_url
+    DATABASES = {
+        'default': dj_database_url.config(
+            default=DATABASE_URL,
+            conn_max_age=600,
+            ssl_require=not DEBUG,
+        )
+    }
+elif USE_MYSQL:
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.mysql',
@@ -112,6 +138,9 @@ USE_TZ = True
 
 STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
+if HAS_WHITENOISE and FRONTEND_DIST_DIR.is_dir():
+    WHITENOISE_ROOT = FRONTEND_DIST_DIR
+    WHITENOISE_INDEX_FILE = True
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
@@ -163,7 +192,15 @@ CORS_ALLOWED_ORIGINS = [
     ).split(',')
     if origin.strip()
 ]
+if RENDER_EXTERNAL_HOSTNAME:
+    render_origin = f'https://{RENDER_EXTERNAL_HOSTNAME}'
+    if render_origin not in CORS_ALLOWED_ORIGINS:
+        CORS_ALLOWED_ORIGINS.append(render_origin)
+    CSRF_TRUSTED_ORIGINS = [render_origin]
 CORS_ALLOW_CREDENTIALS = True
+
+if not DEBUG:
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 # ─────────────────────────────────────
 # EMAIL (console for dev)
@@ -172,7 +209,7 @@ EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
 JWT_REFRESH_COOKIE_NAME = 'tm_refresh'
 JWT_REFRESH_COOKIE_PATH = '/api/auth/'
-JWT_REFRESH_COOKIE_SAMESITE = 'Lax'
+JWT_REFRESH_COOKIE_SAMESITE = os.environ.get('JWT_REFRESH_COOKIE_SAMESITE', 'Lax')
 JWT_REFRESH_COOKIE_SECURE = not DEBUG
 
 # ─────────────────────────────────────
