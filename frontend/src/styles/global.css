@@ -1,0 +1,383 @@
+/*
+ * global.css — TalentMesh Global Styles
+ * ========================================
+ * Authentic TalentMesh Bootstrap 5 Design System
+ * 
+ * Color Palette:
+ *   Primary Blue   #0866FF — main brand color
+ *   Secondary Blue #408CFF — hover states, accents
+ *   Dark Navy      #102A56 — headings, sidebar background, brand typography
+ *   Background     #F5F8FD — page canvas background
+ *   White          #FFFFFF — card & modal backgrounds
+ */
+
+:root {
+  --tm-primary: #0866FF;
+  --tm-primary-hover: #0552d4;
+  --tm-secondary: #408CFF;
+  --tm-dark-navy: #102A56;
+  --tm-background: #F5F8FD;
+  --tm-white: #FFFFFF;
+  --tm-text-primary: #1a2332;
+  --tm-text-secondary: #6b7c93;
+  --tm-border: #e2eaf4;
+  --tm-shadow-sm: 0 1px 4px rgba(8, 102, 255, 0.07);
+  --tm-shadow-md: 0 4px 16px rgba(8, 102, 255, 0.10);
+  --tm-shadow-lg: 0 8px 32px rgba(8, 102, 255, 0.13);
+  --tm-radius-sm: 8px;
+  --tm-radius-md: 12px;
+  --tm-radius-lg: 16px;
+  --tm-radius-xl: 24px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--tm-text-primary);
+  background-color: var(--tm-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---- Bootstrap Overrides — TalentMesh Electric Blue & Navy ---- */
+.btn-primary {
+  background-color: var(--tm-primary) !important;
+  border-color: var(--tm-primary) !important;
+  color: #ffffff !important;
+  font-weight: 600;
+  border-radius: var(--tm-radius-sm);
+  padding: 0.55rem 1.25rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(8, 102, 255, 0.25);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--tm-primary-hover) !important;
+  border-color: var(--tm-primary-hover) !important;
+  box-shadow: 0 4px 14px rgba(8, 102, 255, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background-color: #ffffff !important;
+  color: var(--tm-dark-navy) !important;
+  border: 1px solid var(--tm-border) !important;
+  font-weight: 600;
+  border-radius: var(--tm-radius-sm);
+  padding: 0.55rem 1.25rem;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+
+.btn-secondary:hover {
+  background-color: #f0f4fb !important;
+  border-color: #c5d7ed !important;
+  transform: translateY(-1px);
+}
+
+.btn-outline-primary {
+  color: var(--tm-primary) !important;
+  border-color: var(--tm-primary) !important;
+  font-weight: 600;
+  border-radius: var(--tm-radius-sm);
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--tm-primary) !important;
+  color: #ffffff !important;
+}
+
+/* ---- TalentMesh Card Style ---- */
+.tm-card {
+  background: var(--tm-white);
+  border: 1px solid var(--tm-border);
+  border-radius: var(--tm-radius-md);
+  box-shadow: var(--tm-shadow-sm);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.tm-card:hover {
+  box-shadow: var(--tm-shadow-md);
+}
+
+/* ---- Brand Gradient Text ---- */
+.tm-brand {
+  font-size: 1.4rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--tm-dark-navy) 0%, var(--tm-primary) 60%, var(--tm-secondary) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-decoration: none;
+}
+
+/* ---- Hero Section Gradient ---- */
+.tm-hero-gradient {
+  background: linear-gradient(135deg, var(--tm-dark-navy) 0%, #1a4080 50%, var(--tm-primary) 100%);
+}
+
+/* ---- Stat / Badge Chips ---- */
+.tm-badge-primary {
+  background-color: rgba(8, 102, 255, 0.1);
+  color: var(--tm-primary);
+  border: 1px solid rgba(8, 102, 255, 0.2);
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ---- SIDEBAR STYLES (Professional Corporate Dark Navy) ---- */
+.tm-sidebar,
+.dash-sidebar {
+  width: 260px;
+  min-height: 100vh;
+  background: var(--tm-dark-navy);
+  color: #ffffff;
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 4px 0 20px rgba(16, 42, 86, 0.18);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dash-sidebar a {
+  text-decoration: none;
+}
+
+.dash-sidebar .p-5,
+.dash-sidebar .p-4 {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.dash-sidebar .text-slate-900 {
+  color: #ffffff !important;
+}
+
+.dash-sidebar .text-slate-500,
+.dash-sidebar .text-slate-400 {
+  color: #94a3b8 !important;
+}
+
+.dash-sidebar .bg-slate-50 {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.tm-sidebar-link,
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  border-radius: 10px;
+  margin: 3px 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  width: calc(100% - 24px);
+}
+
+.tm-sidebar-link:hover,
+.nav-item:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.tm-sidebar-link.active,
+.nav-item.active,
+.tm-dash-nav-item.active {
+  background: linear-gradient(135deg, var(--tm-primary) 0%, var(--tm-secondary) 100%) !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(8, 102, 255, 0.35);
+}
+
+.tm-dash-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  border-radius: 10px;
+  margin: 3px 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  width: calc(100% - 24px);
+}
+
+.tm-dash-nav-item:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.tm-dash-content {
+  margin-left: 260px;
+  padding: 24px;
+  min-height: 100vh;
+  background: var(--tm-background);
+  flex: 1;
+}
+
+.tm-dash-hero {
+  background: #ffffff;
+  border: 1px solid var(--tm-border);
+  border-radius: var(--tm-radius-md);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--tm-shadow-sm);
+}
+
+.tm-metric-card {
+  background: #ffffff;
+  border: 1px solid var(--tm-border);
+  border-radius: var(--tm-radius-md);
+  padding: 1.25rem;
+  box-shadow: var(--tm-shadow-sm);
+  transition: all 0.2s ease;
+}
+
+.tm-metric-card:hover {
+  box-shadow: var(--tm-shadow-md);
+  border-color: #cbd5e1;
+  transform: translateY(-2px);
+}
+
+.nav-item.text-red-500,
+.nav-item.text-danger {
+  color: #f87171 !important;
+}
+
+.nav-item.text-red-500:hover,
+.nav-item.text-danger:hover {
+  background-color: rgba(239, 68, 68, 0.15) !important;
+  color: #fca5a5 !important;
+}
+
+/* ---- DASHBOARD CONTENT AREA ---- */
+.dash-root {
+  display: flex;
+  min-height: 100vh;
+  background: var(--tm-background);
+}
+
+.tm-main-content,
+.dash-content {
+  margin-left: 260px;
+  min-height: 100vh;
+  background: var(--tm-background);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.dash-topbar {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--tm-border);
+  padding: 1rem 1.75rem;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ---- METRIC CARDS ---- */
+.metric-card {
+  background: #ffffff;
+  border: 1px solid var(--tm-border);
+  border-radius: var(--tm-radius-md);
+  padding: 1.25rem;
+  box-shadow: var(--tm-shadow-sm);
+  transition: all 0.2s ease;
+}
+
+.metric-card:hover {
+  box-shadow: var(--tm-shadow-md);
+  border-color: #cbd5e1;
+  transform: translateY(-2px);
+}
+
+/* ---- TABLES ---- */
+.table {
+  vertical-align: middle;
+}
+
+.table thead th {
+  background-color: #f8fafc;
+  color: #64748b;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--tm-border);
+  padding: 0.75rem 1rem;
+}
+
+.table tbody td {
+  padding: 0.85rem 1rem;
+  font-size: 0.875rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+/* ---- RESPONSIVE DRAWER (Mobile) ---- */
+@media (max-width: 991.98px) {
+  .tm-sidebar,
+  .dash-sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.25s ease-in-out;
+  }
+
+  .tm-sidebar.open,
+  .dash-sidebar.translate-x-0 {
+    transform: translateX(0);
+  }
+
+  .tm-main-content,
+  .dash-content {
+    margin-left: 0;
+  }
+}
